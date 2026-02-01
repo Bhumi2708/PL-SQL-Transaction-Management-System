@@ -1,11 +1,14 @@
 Enterprise PL/SQL Transaction Management System
+
 📌 Overview
+
 This project is an enterprise-grade database transaction management system built using Oracle PL/SQL.
 It simulates how real-world systems such as banking, ERP, and financial platforms manage transactions with data integrity, performance optimization, and ACID compliance.
 
 The system demonstrates professional-level usage of PL/SQL packages, stored procedures, triggers, sequences, indexing, and transaction control (COMMIT/ROLLBACK).
 
 🎯 Problem Statement
+
 In enterprise applications, handling concurrent financial or operational transactions requires:
 
 Accurate balance updates
@@ -19,6 +22,8 @@ Reliable rollback in case of failures
 This project addresses these challenges using PL/SQL-based transaction management.
 
 🏗️ System Architecture
+
+
 Entities
 Customers: Stores customer information and account balance
 
@@ -36,6 +41,7 @@ Sequences for unique transaction IDs
 Indexes for performance optimization
 
 🛠️ Tech Stack
+
 Database: Oracle SQL
 
 Language: PL/SQL
@@ -43,6 +49,7 @@ Language: PL/SQL
 Tools: Oracle Live SQL, VS Code, Git, GitHub
 
 📂 Project Structure
+
 Enterprise-PLSQL-Transaction-System/
 │
 ├── tables.sql                  # Database tables
@@ -54,6 +61,7 @@ Enterprise-PLSQL-Transaction-System/
 └── README.md
 ⚙️ How the Project Works
 1️⃣ Table Creation
+
 customers table stores customer details and balance.
 
 transactions table records each debit/credit operation.
@@ -61,9 +69,11 @@ transactions table records each debit/credit operation.
 Foreign key ensures referential integrity.
 
 2️⃣ Sequence Management
+
 A database sequence generates unique transaction IDs, ensuring scalability and concurrency safety.
 
 3️⃣ PL/SQL Package Logic
+
 The package pkg_transaction exposes a procedure process_transaction that:
 
 Locks the customer row (FOR UPDATE)
@@ -79,12 +89,15 @@ Commits changes on success
 Rolls back changes on failure
 
 4️⃣ Trigger-Based Validation
+
 A trigger prevents negative balances, ensuring business rules are enforced at the database level.
 
 5️⃣ Performance Optimization
+
 Indexes are created on frequently queried columns to reduce execution time and improve scalability.
 
 ▶️ How to Execute the Project
+
 Execution Order (Important)
 Run SQL files in this order using Oracle Live SQL:
 
@@ -101,6 +114,7 @@ triggers.sql
 indexes.sql
 
 ▶️ Sample Execution
+
 Credit Transaction
 BEGIN
     pkg_transaction.process_transaction(1, 'CREDIT', 3000);
@@ -112,6 +126,7 @@ BEGIN
 END;
 /
 📤 Expected Output
+
 Customers Table
 CUSTOMER_ID	CUSTOMER_NAME	BALANCE
 1	Alice	Updated Balance
@@ -125,6 +140,7 @@ ORA-20001: Insufficient balance
 ✔ Transaction is rolled back automatically.
 
 🔐 Key Features
+
 ACID-compliant transaction handling
 
 Centralized business logic using PL/SQL packages
@@ -138,6 +154,7 @@ Optimized query performance using indexing
 Enterprise-ready modular design
 
 📈 Resume Impact
+
 This project demonstrates:
 
 Real-world PL/SQL development
@@ -149,6 +166,7 @@ Performance tuning
 Exception handling and reliability engineering
 
 🚀 Future Enhancements
+
 Role-based access control
 
 Audit logging
